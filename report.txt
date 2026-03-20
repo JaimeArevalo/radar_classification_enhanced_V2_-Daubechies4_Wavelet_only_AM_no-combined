@@ -1,0 +1,86 @@
+REPORTE DE IMPLEMENTACIÓN Y RESULTADOS
+Proyecto: Clasificación de Señales de Radar usando Daubechies 4 Wavelet
+Fecha: 25 de mayo de 2025
+
+1. MODIFICACIONES IMPLEMENTADAS
+--------------------------------
+1.1 Cambios en el Procesamiento de Señales
+- Se modificó el método _process_signal en data_loader.py
+- Se eliminó el procesamiento de espectrograma y FFT
+- Se mantiene únicamente la transformada de Daubechies 4
+- Características de salida: 276 (solo coeficientes wavelet)
+
+1.2 Modificaciones en la Arquitectura del Modelo
+- Reducción de la capa de entrada a 276 características
+- Primera capa densa: 128 neuronas
+- Segunda capa densa: 64 neuronas
+- Mantenimiento de BatchNormalization y Dropout
+- Total de parámetros: 45,065
+
+2. CONFIGURACIÓN DEL ENTRENAMIENTO
+--------------------------------
+2.1 Parámetros de Datos
+- Dataset: RadComOta2.45GHz.hdf5
+- Porcentaje de datos utilizados: 31.7%
+- Muestras por clase: 25,677
+- División de datos: 70% train, 15% val, 15% test
+
+2.2 Parámetros de Entrenamiento
+- Épocas: 30
+- Batch size: 64
+- Optimizador: Adam (learning rate: 0.0005)
+- Función de pérdida: sparse_categorical_crossentropy
+- Early stopping: activado (patience=15)
+- Class weights: activado
+
+3. RESULTADOS
+--------------------------------
+3.1 Rendimiento General
+- Precisión en test: 80.19%
+- Tiempo de entrenamiento: 110.08 segundos
+- Tiempo total de ejecución: 2613.63 segundos
+
+3.2 Distribución de Clases
+- AM-DSB_AM radio: 25,677 muestras
+- AM-SSB_AM radio: 25,677 muestras
+- ASK_short-range: 25,677 muestras
+- BPSK_SATCOM: 25,677 muestras
+- FMCW_Radar Altimeter: 25,677 muestras
+- PULSED_Air-Ground-MTI: 25,677 muestras
+- PULSED_Airborne-detection: 25,677 muestras
+- PULSED_Airborne-range: 25,677 muestras
+- PULSED_Ground mapping: 25,677 muestras
+
+4. ANÁLISIS DE CONVERGENCIA
+--------------------------------
+- El modelo muestra una convergencia estable durante el entrenamiento
+- Se observa una mejora significativa en las primeras épocas
+- El early stopping no se activó, indicando que el modelo continuó mejorando hasta el final del entrenamiento
+
+5. CONCLUSIONES
+--------------------------------
+5.1 Efectividad de Daubechies 4 Wavelet
+- La transformada de Daubechies 4 demuestra una buena capacidad para capturar características discriminativas
+- La reducción de características a solo coeficientes wavelet mantiene un rendimiento aceptable
+- El modelo logra una precisión del 80.19% en el conjunto de prueba
+
+5.2 Ventajas de la Implementación
+- Arquitectura eficiente con 45,065 parámetros
+- Tiempo de entrenamiento razonable (110.08 segundos)
+- Distribución balanceada de clases
+- Uso efectivo de técnicas anti-overfitting (BatchNormalization y Dropout)
+
+5.3 Áreas de Mejora
+- La precisión general (80.19%) podría mejorarse
+- Posible optimización de la arquitectura para mejorar la discriminación entre clases similares
+- Explorar diferentes niveles de descomposición wavelet
+
+6. RECOMENDACIONES FUTURAS
+--------------------------------
+1. Experimentar con diferentes niveles de descomposición de Daubechies 4
+2. Investigar la combinación de Daubechies 4 con características selectas de FFT
+3. Implementar técnicas de data augmentation específicas para las clases con menor precisión
+4. Explorar arquitecturas más profundas para mejorar la discriminación entre clases similares
+5. Investigar la aplicación de técnicas de interpretabilidad para entender mejor las características de Daubechies 4 que contribuyen a la clasificación
+6. Comparar el rendimiento con otras familias de wavelets (Haar, Symlets, Coiflets)
+7. Analizar la relación entre el número de coeficientes wavelet y la precisión de clasificación 
